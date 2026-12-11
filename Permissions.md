@@ -35,6 +35,6 @@ The agent you resume sends what it reads to its own provider (Anthropic, OpenAI)
 ## How a launch stays safe
 
 - Nothing starts without your click, except an automatic run you allowed.
-- The prompt goes into an owner-only file the launch reads. It never becomes part of a shell line. Session ids, folders and titles are checked and quoted.
+- The prompt goes into an owner-only file the launch reads. It never becomes part of a shell line. With VS Code it goes into the Claude Code extension's link instead, percent-encoded to `[A-Za-z0-9-._~%]` inside single quotes. Session ids, folders and titles are checked and quoted.
 - Sessions start in a login shell without the parent session's variables and without any permission flags.
 - The one shell line an agent writes is a command reminder's own command, which is shell by design.

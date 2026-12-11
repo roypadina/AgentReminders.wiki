@@ -86,14 +86,14 @@ The file is `~/Library/Application Support/Agent Reminders/reminders.json`.
 
 The app has to be in `/Applications`. If macOS asks for approval, click **Allow in Login Items…**, or check **System Settings › General › Login Items & Extensions**.
 
-## Still stuck
-
-Open a [bug report](https://github.com/roypadina/AgentReminders/issues/new?template=bug_report.yml). Agent Reminders is in beta, so a bug report is welcome. Please use made-up names for private folders and do not paste tokens, prompts or topics.
-
 ## VS Code: the prompt is there but nothing happens
 
-VS Code opens the session in the Claude Code extension with the reminder's prompt filled in. It does not send it: press Return in the Claude panel. VS Code opens Claude sessions only, so a Codex reminder shows "VS Code opens Claude sessions only"; pick a terminal in **Settings › Sessions** for Codex. If the link opens the wrong window (VS Code was still starting), click Resume again.
+VS Code opens the session in the Claude Code extension with the reminder's prompt filled in. It does not send it: press Return in the Claude panel. VS Code opens Claude sessions only, so a Codex reminder shows "VS Code opens Claude sessions only"; pick a terminal in **Settings › Sessions** for Codex. If the link opens the wrong window (VS Code was still starting), click Resume again. A reminder set to run automatically is not run in VS Code: it shows its pop-up, because the prompt would only be filled in.
 
 ## cmux: commands from outside cmux are refused
 
 Agent Reminders opens the session's script with cmux the way Finder would (`open -b com.cmuxterm.app <script>`), so cmux's socket access setting (by default only processes inside cmux may use its CLI) does not matter.
+
+## Still stuck
+
+Open a [bug report](https://github.com/roypadina/AgentReminders/issues/new?template=bug_report.yml). Agent Reminders is in beta, so a bug report is welcome. Please use made-up names for private folders and do not paste tokens, prompts or topics.
