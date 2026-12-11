@@ -28,7 +28,7 @@ Prompts and commands are stored as plain text. Do not put secrets in them.
 
 ## What Agent Reminders contacts
 
-GitHub, for the daily update check (and the download of an update you accept). Plus your ntfy server, once you set up phone notifications. No analytics, no telemetry, no crash reporting, no accounts.
+GitHub, for the daily update check (and the download of an update you accept). Your ntfy server, once you set up phone notifications. A small relay I run on Cloudflare, for one anonymous usage report a day (never reminder text, session names, ids, folders or commands; turn it off in Settings → General → Usage Data) and for the bug reports and feature requests you send from the app. No crash reporting, no accounts. The `agent-reminders` command sends nothing. The report fields are listed in the [README's Privacy section](https://github.com/roypadina/AgentReminders#usage-data-and-reports).
 
 The agent you resume sends what it reads to its own provider (Anthropic, OpenAI), as in any session you start.
 

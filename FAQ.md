@@ -62,7 +62,7 @@ The reminders file is versioned. A file written by a newer version is left alone
 
 ## What does the app send over the network?
 
-GitHub, for the daily update check, plus your ntfy server if you set up phone notifications. No analytics, no telemetry. See [Permissions](Permissions#what-agent-reminders-contacts).
+GitHub for the daily update check, your ntfy server if you set up phone notifications, one anonymous usage report a day (you can turn it off in Settings → General → Usage Data) and the bug reports or feature requests you send from the app. See [Permissions](Permissions#what-agent-reminders-contacts) and the README's Privacy section.
 
 ## Does it work on Windows or Linux?
 

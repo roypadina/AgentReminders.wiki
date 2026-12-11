@@ -48,7 +48,7 @@ brew install --cask roypadina/tap/agent-reminders
 | Phone pushes | Optional, through ntfy, only for reminders set to send |
 | Your own reminders | **New Reminder…** takes a title and a time, and optionally a folder and a prompt |
 
-**Requirements:** macOS 14 Sonoma or later · Apple Silicon and Intel (universal binary). Agent Reminders contacts GitHub for the daily update check, plus your ntfy server if you set up phone notifications. No analytics.
+**Requirements:** macOS 14 Sonoma or later · Apple Silicon and Intel (universal binary). Agent Reminders contacts GitHub for the daily update check, plus your ntfy server if you set up phone notifications. One anonymous usage report a day, which you can turn off, and the reports you send from the app (see [Permissions](Permissions#what-agent-reminders-contacts)).
 
 ## Support
 
