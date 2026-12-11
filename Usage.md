@@ -90,7 +90,7 @@ Command output in `runs/` is kept for 7 days. At most 500 reminders can be sched
 |---|---|
 | **General** | Open at Login, show the count when reminders are due, play a sound, default snooze, the Guide, update checks, About |
 | **Pop-ups** | The style for each case, Preview, Restore Defaults, Reminders in a group |
-| **Sessions** | Where sessions open (Terminal, iTerm2, Ghostty, Ghostex or Custom command), focus a running Ghostex session, your own `claude` and `codex` command, the text added for "Close the session when done" |
+| **Sessions** | Where sessions open (Terminal, iTerm2, Ghostty, Ghostex, cmux, VS Code or Custom command), focus a running Ghostex session, your own `claude` and `codex` command, the text added for "Close the session when done" |
 | **Agents** | Install or remove the Claude Code skill and the Codex note, Show Agent Guide, Allow automatic runs |
 | **Phone** | ntfy server, topic, access token, fallback topic URL, Send Test Notification: see [Phone notifications](Phone-notifications) |
 

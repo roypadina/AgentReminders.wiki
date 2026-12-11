@@ -40,7 +40,7 @@ brew install --cask roypadina/tap/agent-reminders
 | Who set it | Every reminder carries the session's name, a one-line subject, the session id and the folder |
 | Pop-ups that stay | A one-line Capsule when a reminder comes due; a full card when it comes back from a snooze or is still due after 10 minutes. Several at once share one card |
 | One click to resume | **Resume Session** reopens the conversation with the prompt; **Start Session** opens a new one in the right folder |
-| Your terminal | Terminal, iTerm2, Ghostty, Ghostex or a command of your own |
+| Your terminal | Terminal, iTerm2, Ghostty, Ghostex, cmux, VS Code (Claude only) or a command of your own |
 | Shell commands | A reminder can run a command instead of a session, with its output kept for 7 days |
 | Automatic runs | Off by default; turn them on in Settings (agents can't with `agent-reminders`) |
 | Catch-up and late rules | A reminder missed while the Mac slept fires when the app can; `--if-late` rules decide what happens |

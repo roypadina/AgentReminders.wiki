@@ -8,7 +8,7 @@
 | Notifications | No | The pop-ups are Agent Reminders' own windows, not system notifications |
 | Full Disk Access | No | It writes only to its own folder |
 | Automation | Only for Ghostty | The first session opened in Ghostty makes macOS ask once whether Agent Reminders may control Ghostty |
-| Terminal, iTerm2, Ghostex | No | Nothing to allow |
+| Terminal, iTerm2, Ghostex, cmux, VS Code | No | Nothing to allow |
 | Keychain | Its own items only | The optional ntfy access token and fallback URL, stored through macOS's `security` tool |
 | Login item | Only if you turn it on | **Settings › General › Open at Login**; it never adds itself silently |
 

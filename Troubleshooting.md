@@ -12,7 +12,7 @@ Agent Reminders is signed with a self-made certificate, not notarized. Open **Sy
 
 ## Resume opens a new window instead of focusing the old one
 
-Only Ghostex can find a session that is still open. With Terminal, iTerm2, Ghostty or a custom command, Resume opens the session in a new window even if it is open elsewhere. Close the old window. With Ghostex, keep **Settings › Sessions › Focus the session when it is already running** on.
+Only Ghostex can find a session that is still open. With Terminal, iTerm2, Ghostty, cmux or a custom command, Resume opens the session in a new window even if it is open elsewhere. Close the old window. With Ghostex, keep **Settings › Sessions › Focus the session when it is already running** on.
 
 ## "The session's transcript is gone"
 
@@ -89,3 +89,11 @@ The app has to be in `/Applications`. If macOS asks for approval, click **Allow 
 ## Still stuck
 
 Open a [bug report](https://github.com/roypadina/AgentReminders/issues/new?template=bug_report.yml). Agent Reminders is in beta, so a bug report is welcome. Please use made-up names for private folders and do not paste tokens, prompts or topics.
+
+## VS Code: the prompt is there but nothing happens
+
+VS Code opens the session in the Claude Code extension with the reminder's prompt filled in. It does not send it: press Return in the Claude panel. VS Code opens Claude sessions only, so a Codex reminder shows "VS Code opens Claude sessions only"; pick a terminal in **Settings › Sessions** for Codex. If the link opens the wrong window (VS Code was still starting), click Resume again.
+
+## cmux: commands from outside cmux are refused
+
+Agent Reminders opens the session's script with cmux the way Finder would (`open -b com.cmuxterm.app <script>`), so cmux's socket access setting (by default only processes inside cmux may use its CLI) does not matter.
