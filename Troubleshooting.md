@@ -14,6 +14,8 @@ Agent Reminders is signed with a self-made certificate, not notarized. Open **Sy
 
 Only Ghostex can find a session that is still open. With Terminal, iTerm2, Ghostty, cmux or a custom command, Resume opens the session in a new window even if it is open elsewhere. Close the old window. With Ghostex, keep **Settings › Sessions › Focus the session when it is already running** on.
 
+With Ghostex, Resume on an open session focuses it and sends it the reminder. Before 0.2.1 it started a second copy instead, which stopped with "session is open and active somewhere else": update Agent Reminders.
+
 ## "The session's transcript is gone"
 
 Resume needs the session's transcript, which Claude Code keeps under its `projects` folder (`~/.claude`, or `$CLAUDE_CONFIG_DIR`). The transcript is gone when the session was deleted or cleaned up. The panel shows the error and offers **Start New Session** instead, in the same folder, with the same prompt. "The folder is gone" works the same way.
