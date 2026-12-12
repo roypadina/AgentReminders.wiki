@@ -1,6 +1,6 @@
 # Installation
 
-**Requirements:** macOS 14 Sonoma or later · Apple Silicon and Intel (universal binary). Agent Reminders is in beta (0.1.0).
+**Requirements:** macOS 14 Sonoma or later · Apple Silicon and Intel (universal binary). Agent Reminders is in beta.
 
 ## Homebrew (recommended)
 

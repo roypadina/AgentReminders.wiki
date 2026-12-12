@@ -2,7 +2,7 @@
 
 **Reminders that bring your agent sessions back.** A small native macOS menu-bar app. Your coding agent leaves a reminder with the `agent-reminders` command; when it is due, one click reopens the same Claude Code or Codex session with the prompt the agent wrote.
 
-> **BETA.** This is the first public release (0.1.0). The reminder format and the command line may still change before 1.0. A bug report counts as much as a feature request.
+> **BETA.** Agent Reminders is in beta. The reminder format and the command line may still change before 1.0. A bug report counts as much as a feature request.
 
 ```bash
 brew install --cask roypadina/tap/agent-reminders

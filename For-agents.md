@@ -41,7 +41,7 @@ EOF
 
 Inside Claude Code or Codex, `add` needs two options, and exits with status 2 and a message naming the missing one without them:
 
-- `--session-name <text>`: the session's human name, at most 80 characters. Use the name you gave it with `/rename`, or its Ghostex session title, else its agentctl name, else a short kebab-case name for the task.
+- `--session-name <text>`: the session's human name, at most 80 characters. Use the name you gave it with `/rename`, or its Ghostex session title, else a short kebab-case name for the task.
 - `--subject <text>`: one line on what the session is working on, at most 160 characters.
 
 The session id (`$CLAUDE_CODE_SESSION_ID` or `$CODEX_THREAD_ID`, or `--session-id`) and the folder `add` ran in are recorded by themselves for every action, remind-only too. The name, subject, id and folder show in the list, the pop-up and **Details › From session**. They never go to the phone. Keep secrets out of the name and the subject.
