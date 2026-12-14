@@ -26,7 +26,7 @@ A reminder that comes due is a Capsule. One that comes back from a snooze, or is
 
 ### Several at once
 
-Two or more due reminders share one card: "N reminders due", then a row each (the 5 oldest, then "+N more"). A click opens one row in place. Set **Reminders in a group** to **Always expanded** to open them all. A row that came back from a snooze or failed is always open. Pointing at the shared card never opens or moves anything.
+Two or more due reminders share one card: "N reminders due", then a row each (the 5 oldest, then "+N more"). A click opens one row in place. Set **Reminders in a group** to **Always expanded** to open them all. The header has **Dismiss All** (it dismisses every reminder, also those under "+N more", and closes any note) and each row has its own ✕ that dismisses that reminder without opening it. A row that came back from a snooze or failed is always open. Pointing at the shared card never opens or moves anything.
 
 ## The menu-bar icon
 
