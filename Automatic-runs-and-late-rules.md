@@ -66,4 +66,15 @@ On time, it resumes by itself. Handled 1 hour or more late, it waits for your cl
 - In the editor, the rules are under **If it runs late**.
 - An expired reminder goes to the phone as a low-priority message, if it is set to send: see [Phone notifications](Phone-notifications).
 
+## Repeating reminders
+
+- `--every 12h`, `--every 1d`, `--every 1w` (days and weeks keep the wall-clock time across DST), or a full cron
+  schedule: `--cron "0 9 * * 1-5"` (minute hour day-of-month month weekday; `*`, ranges, lists, `*/15`, `jan`, `mon`;
+  `@hourly`, `@daily`, `@weekly`, `@monthly`, `@yearly`), in local time.
+- Start with `--from <when>` (or `--at`/`--in`); end with `--until <when>` and/or `--times <n>`.
+- Each occurrence is its own reminder. Done (by its launch, by you or by the agent) or expired, the next one is set for
+  the first slot after its planned time that is still ahead: after a long sleep it runs once, then waits for the next slot.
+- One whose run failed, or that nobody clicked, moves on to its next slot by itself.
+- **Dismiss** ends the series. `agent-reminders edit <id> --no-repeat` turns it into a one-off.
+
 See also [Troubleshooting](Troubleshooting#an-automatic-run-did-not-run).

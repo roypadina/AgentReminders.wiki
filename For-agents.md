@@ -70,18 +70,19 @@ A resume or a new session needs a prompt: `--prompt <text>` or `--prompt-file <p
 ## Full reference
 
 ```
-agent-reminders add --title <text> (--in <duration> | --at <when>)
+agent-reminders add --title <text> (--in <duration> | --at <when> | --from <when> | --every <n>h|d|w | --cron <expr>)
     [--resume-self | --resume <session-id> | --new-session | --run <command> | --run-file <path|->]
     [--prompt <text> | --prompt-file <path|->]
     [--agent claude|codex] [--cwd <dir>] [--close-when-done] [--auto]
     [--if-late <duration> <then>]...
+    [--every <n>h|d|w | --cron "<minute hour day month weekday>"] [--until <when>] [--times <n>]
     [--push on|off] [--notes <text>] [--by <text>] [--json]
     [--session-name <text>] [--subject <text>] [--session-id <id>]
 agent-reminders list [--state due|upcoming|snoozed|done|dismissed|expired|active|all]
     [--session <id>|self] [--agent claude|codex] [--cwd <dir>] [--json]
 agent-reminders show <id> [--plan] [--json]
 agent-reminders edit <id> [add options but --by, --session-id]
-    [--remind-only] [--no-close-when-done] [--no-auto] [--clear-late-rules] [--json]
+    [--remind-only] [--no-close-when-done] [--no-auto] [--clear-late-rules] [--no-repeat] [--json]
 agent-reminders snooze <id> (--in <duration> | --at <when>) [--json]
 agent-reminders done <id> [--by <text>] [--json]
 agent-reminders dismiss <id> [--by <text>] [--json]      # alias: cancel
