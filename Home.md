@@ -44,6 +44,8 @@ brew install --cask roypadina/tap/agent-reminders
 | Shell commands | A reminder can run a command instead of a session, with its output kept for 7 days |
 | Automatic runs | Off by default; turn them on in Settings (agents can't with `agent-reminders`) |
 | Catch-up and late rules | A reminder missed while the Mac slept fires when the app can; `--if-late` rules decide what happens |
+| Repeats | Every few hours, days or weeks, or a full cron schedule, with a start and an end: [Repeating reminders](Automatic-runs-and-late-rules#repeating-reminders) |
+| The agent answers | The started session marks the reminder seen, then done, with a short note you see in a small pop-up |
 | Snooze, done, dismiss | In the pop-up, the menu, the main window and the command line |
 | Phone pushes | Optional, through ntfy, only for reminders set to send |
 | Your own reminders | **New Reminder…** takes a title and a time, and optionally a folder and a prompt |

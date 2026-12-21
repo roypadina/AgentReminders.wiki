@@ -21,7 +21,7 @@ agent-reminders add --title "Back up the notes folder" --at 03:00 --run "rsync -
 
 ## Automatic runs
 
-`--auto` (or **Run automatically** in the editor) makes Agent Reminders do the action itself when the reminder is due: resume the session, start it, or run the command. It shows a quiet **Ran automatically** Capsule afterwards, with **Show Output** for a command. Reminders set to run automatically carry an **Automatic** badge everywhere.
+`--auto` (or **Run automatically** in the editor) makes Agent Reminders do the action itself when the reminder is due: resume the session, start it, or run the command. A quiet Capsule says so afterwards: **Ran automatically** for a command, with **Show Output**, or **Automation ran** for a session until its agent marks the reminder (see [For agents](For-agents#mark-a-reminder-that-started-the-session)). Reminders set to run automatically carry an **Automatic** badge everywhere.
 
 It happens only while **Settings › Agents › Allow automatic runs** is on. That switch is off by default, and nothing in the `agent-reminders` command can turn it on. With the switch off, a reminder with `--auto` shows its normal panel instead, and the command warns the agent.
 

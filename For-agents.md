@@ -21,10 +21,11 @@ Another agent, or one you do not want to install into? Paste this to it: `agent-
 1. Never set a reminder you did not ask for or agree to. The agent tells you what it set: the id, the time, the action.
 2. The prompt must work for a session with no memory of today: what to check, where, and what done looks like.
 3. Always pass `--json` and read the result. Relay any `warning`, for example that Agent Reminders is not running.
-4. When the work is finished early, close the reminder with `done <id>`; when it is no longer wanted, `dismiss <id>`.
-5. Use `--auto` or `--run` only when you asked for an automatic run or a shell command.
-6. Use `--push on` only when you want the reminder on your phone. Keep secrets out of titles.
-7. Name the session on every `add`.
+4. Started by a reminder: `seen <id>` as soon as the prompt is read, `done <id>` when the work is finished, each with a short `--note`.
+5. When the work is finished early, close the reminder with `done <id>`; when it is no longer wanted, `dismiss <id>`.
+6. Use `--auto` or `--run` only when you asked for an automatic run or a shell command.
+7. Use `--push on` only when you want the reminder on your phone. Keep secrets out of titles.
+8. Name the session on every `add`.
 
 ## Set a reminder
 
@@ -53,6 +54,8 @@ The session id (`$CLAUDE_CODE_SESSION_ID` or `$CODEX_THREAD_ID`, or `--session-i
 | `--in <duration>` | `90m`, `3h`, `2d`, `1w`, `1d12h` (1 minute to 366 days) |
 | `--at <when>` | `"2026-12-24 09:00"`, `2026-12-24` (9:00), `14:30` (the next one), or ISO 8601 with an offset |
 
+To repeat it, add `--every 1d` or `--cron "0 9 * * 1-5"`: see [Repeating reminders](Automatic-runs-and-late-rules#repeating-reminders).
+
 A time in the past is refused. Nothing else is guessed: no natural language.
 
 ### Action
@@ -66,6 +69,17 @@ A time in the past is refused. Nothing else is guessed: no natural language.
 | none | Just remind you |
 
 A resume or a new session needs a prompt: `--prompt <text>` or `--prompt-file <path|->` (`-` reads stdin; at most 32 KB).
+
+## Mark a reminder that started the session
+
+The prompt of a session a reminder resumed or started carries the reminder's id and asks for two marks:
+
+```bash
+agent-reminders seen <id> --note "on it: checking the error rate first" --json
+agent-reminders done <id> --note "error rate normal, old version removed" --json
+```
+
+Each mark shows you a small pop-up with the note (at most 160 characters) for 5 seconds, and the reminder keeps it. Until the first one, an automatic run says **Automation ran**. `seen` also works on a reminder that is due: its pop-up closes and it stays scheduled until `done` or `dismiss`.
 
 ## Full reference
 
@@ -84,7 +98,8 @@ agent-reminders show <id> [--plan] [--json]
 agent-reminders edit <id> [add options but --by, --session-id]
     [--remind-only] [--no-close-when-done] [--no-auto] [--clear-late-rules] [--no-repeat] [--json]
 agent-reminders snooze <id> (--in <duration> | --at <when>) [--json]
-agent-reminders done <id> [--by <text>] [--json]
+agent-reminders seen <id> [--note <text>] [--by <text>] [--json]
+agent-reminders done <id> [--note <text>] [--by <text>] [--json]
 agent-reminders dismiss <id> [--by <text>] [--json]      # alias: cancel
 agent-reminders reopen <id> [--json]
 agent-reminders rm <id> [--json]
@@ -99,7 +114,8 @@ agent-reminders --help | --version
 | `show` | `--plan` shows exactly what a click or an automatic run would do now, and the late rule that applies. It starts nothing |
 | `edit` | Only a scheduled reminder. Changes any `add` option, the name and the subject included. A new time clears the snooze |
 | `snooze` | Only a due reminder |
-| `done`, `dismiss` | Close it. `--by` records who did |
+| `seen` | An agent has it: after a launch, or on a due reminder. `--note` is shown to you |
+| `done`, `dismiss` | Close it. `--by` records who did. `done` after a launch records that the agent finished; it takes `--note` too |
 | `reopen` | Schedules a done or dismissed reminder again. A past time makes it due at once |
 | `rm` | Deletes the reminder |
 
@@ -109,7 +125,7 @@ agent-reminders --help | --version
 - Limits: title 120 characters, notes 2,000, prompt 32 KB, command 8 KB.
 - Exit status: 0 ok, 1 not found, ambiguous id, refused or the store unreadable, 2 usage error.
 - `AGENT_REMINDERS_STORE=<file>` points the command at another reminders file. Handy for trying it out without touching your real reminders.
-- The command only reads and writes the reminders file. It does not start or signal the app, and it has no `run` command. It works while the app is closed: the app picks changes up within 30 seconds and alerts once it is open. A `warning` in the result says when the app is not running.
+- The command only reads and writes the reminders file. It does not start or signal the app, and it has no `run` command. It works while the app is closed: the app picks changes up at once and alerts once it is open. A `warning` in the result says when the app is not running.
 
 ## What an agent cannot do
 
