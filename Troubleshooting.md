@@ -12,7 +12,7 @@ Agent Reminders is signed with a self-made certificate, not notarized. Open **Sy
 
 ## Resume opens a new window instead of focusing the old one
 
-Only Ghostex can find a session that is still open. With Terminal, iTerm2, Ghostty, cmux or a custom command, Resume opens the session in a new window even if it is open elsewhere. Close the old window. With Ghostex, keep **Settings › Sessions › Focus the session when it is already running** on.
+Only Ghostex can find a session that is still open. With Terminal, iTerm2, Ghostty, cmux or a custom command, Resume opens the session in a new window even if it is open elsewhere. Close the old window. With Ghostex, keep **Settings › Sessions › Reuse the session when it is already running** on.
 
 With Ghostex, Resume on an open session focuses it and sends it the reminder. Before 0.2.1 it started a second copy instead, which stopped with "session is open and active somewhere else": update Agent Reminders.
 

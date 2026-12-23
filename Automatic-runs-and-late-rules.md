@@ -25,6 +25,7 @@ agent-reminders add --title "Back up the notes folder" --at 03:00 --run "rsync -
 
 It happens only while **Settings › Agents › Allow automatic runs** is on. That switch is off by default, and nothing in the `agent-reminders` command can turn it on. With the switch off, a reminder with `--auto` shows its normal panel instead, and the command warns the agent.
 
+- The session opens without coming to the front, and one already open in Ghostex gets the reminder where it is. **Settings › Sessions › Showing the session › Automatic runs** can show it instead. A custom command opens as its line says.
 - A reminder whose action is "just remind" never runs by itself.
 - Automatic runs go one at a time. After a long sleep, at most 5 start in one pass; the rest show their panel, with a line saying why.
 - A failed run (a non-zero exit, the 10-minute limit or a launch error) is a Hairline card with **Run Again** and **Show Output**.

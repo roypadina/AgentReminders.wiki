@@ -99,7 +99,7 @@ Command output in `runs/` is kept for 7 days. At most 500 reminders can be sched
 |---|---|
 | **General** | Open at Login, show the count when reminders are due, play a sound, default snooze, the Guide, update checks, About |
 | **Pop-ups** | Which pop-ups show (all agents, Claude, Codex), the style for each case, Preview, Restore Defaults, Reminders in a group |
-| **Sessions** | Where sessions open (Terminal, iTerm2, Ghostty, Ghostex, cmux, VS Code or Custom command), focus a running Ghostex session, your own `claude` and `codex` command, the text added for "Close the session when done" |
+| **Sessions** | Where sessions open (Terminal, iTerm2, Ghostty, Ghostex, cmux, VS Code or Custom command), reuse a running Ghostex session, whether the session comes to the front, your own `claude` and `codex` command, the text added for "Close the session when done" |
 | **Agents** | Install or remove the Claude Code skill and the Codex note, Show Agent Guide, Allow automatic runs |
 | **Phone** | ntfy server, topic, access token, fallback topic URL, Send Test Notification: see [Phone notifications](Phone-notifications) |
 
@@ -107,5 +107,6 @@ Command output in `runs/` is kept for 7 days. At most 500 reminders can be sched
 
 - **Custom command** must contain `{script}`. `{cwd}`, `{title}` and `{prompt_file}` are inserted already shell-quoted. Example: `wezterm start -- {script}`.
 - **Claude command** and **Codex command** replace the leading word, for a wrapper or shell function you start the agent with. Empty runs the agent itself.
+- **Showing the session**: **Open & Show** brings it to the front, **Open Without Showing** does not, one choice for your clicks (default: show) and one for automatic runs (default: without showing). If Terminal, iTerm2, Ghostty or cmux is already in front, its new window still takes the keyboard. A custom command opens as its line says; VS Code always shows.
 - Only Ghostex can find a session that is still open. With the other options, Resume opens the session in a new window even if it is open elsewhere. Close the old one.
 - **Close the session when done** ends the session in Ghostex. Elsewhere it is an instruction added to the prompt: the agent stops and says so, and you close the window.
